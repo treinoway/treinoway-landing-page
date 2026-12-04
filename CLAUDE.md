@@ -1,6 +1,6 @@
 # Teufit Landing Page — CLAUDE.md
 
-Landing page de marketing do **TeuFit** para personal trainers que atendem online (tráfego de Google Ads). Objetivo: converter o visitante em cadastro de teste pelo formulário (nome, WhatsApp, quantidade de alunos).
+Landing page de marketing do **TeuFit** para personal trainers que atendem online (tráfego de Google Ads). Objetivo: o visitante preenche o formulário (nome, WhatsApp, quantidade de alunos) e cria a conta no app web.
 
 - URL: https://teufit.com.br (o app web fica em https://app.teufit.com.br)
 - Deploy: GitHub Pages, branch `master`, domínio pelo arquivo `CNAME`. Push em `master` publica.
@@ -24,10 +24,17 @@ Landing page de marketing do **TeuFit** para personal trainers que atendem onlin
 
 ## Ajustes sobre o export
 
-Reaplicar sempre que `index.html` for exportado de novo:
+`index.html` já não é o export puro. Se exportar de novo do canvas, leve estes ajustes pro canvas ou reaplique:
 
-- `canonical`, `og:url` e `og:image` absolutos em `https://teufit.com.br/`.
-- `FORM_ENDPOINT` vazio mostra erro em vez de sucesso (o export original mostrava sucesso e perdia o cadastro).
+- **Domínio:** `canonical`, `og:url` e `og:image` absolutos em `https://teufit.com.br/`.
+- **Fluxo:** o formulário guarda o lead e a tela de sucesso manda criar a conta em `https://app.teufit.com.br/signup`. Falha no envio do lead não trava o personal; só a conversão deixa de ser contada. Não existe promessa de acesso por WhatsApp.
+- **Planos:** seção `#planos` com os preços e o teste de 14 dias sem cartão. Fonte: `active-work/platform-subscriptions.md` na raiz do workspace. Mudou lá, muda aqui (hero, seção, passos do teste e FAQ).
+- **Calculadora:** conta de alunos que saem (perda), limitada a 5 por mês. Não voltar pra conta de crescimento, que lê como promessa de renda.
+- **Texto:** só afirmar automação que existe (pedido de feedback automático, briefing do iArnold).
+- **Celular:** CTAs apontam pro cartão `#cadastro`, que vem antes dos 3 passos; barra fixa some com o CTA do hero ou o formulário na tela e depois do envio; manifesto e duas linhas do antes/depois ficam ocultos; prints largos trocam por recortes `*-m.webp` via `<picture>`.
+- **Acessibilidade:** chips do formulário são `radio` de verdade, rótulos SEM/COM TEUFIT em cada card, bordas e textos pequenos com contraste AA, foco em dois tons.
+- **Movimento:** entrada dos blocos ao rolar (`.tf-rv`), hero animado e vídeo que só toca quando aparece. Tudo dentro de `prefers-reduced-motion: no-preference`; sem JavaScript nada fica escondido.
+- **Mídia:** prints de celular em WebP 480px, vídeo sem `autoplay` e com `preload="none"`.
 - Valores de `TEUFIT_CONFIG` e a tag do Google no `<head>`.
 
 ## Regras

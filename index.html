@@ -20,8 +20,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/painel-rotina.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/painel-rotina.webp" media="(min-width: 761px)">
+<script>document.documentElement.className += ' js';</script>
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF}
@@ -43,11 +44,11 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 .tf-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a a b" "c d e" "f f g";gap:16px}
 .tf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tf-ba{grid-area:a}.tf-bb{grid-area:b}.tf-bc{grid-area:c}.tf-bd{grid-area:d}.tf-be{grid-area:e}.tf-bf{grid-area:f}.tf-bg{grid-area:g}
-.tf-chip{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid #C9D4E8;background:#FFFFFF;color:#0B1530;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+.tf-chip{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid #7E8CAA;background:#FFFFFF;color:#0B1530;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
 .tf-chip:hover{border-color:#0F54B3}
-.tf-chip[data-on="1"]{background:#FF6F00;border-color:#FF6F00;color:#050B1C}
-.tf-input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:12px;border:1px solid #C9D4E8;background:#F7F9FD;color:#0B1530;font-family:inherit;font-size:16px}
-.tf-input::placeholder{color:#6B7893}
+.tf-chip[data-on="1"],.tf-radio:checked+.tf-chip{background:#0F54B3;border-color:#0F54B3;color:#FFFFFF}
+.tf-input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:12px;border:1px solid #7E8CAA;background:#F7F9FD;color:#0B1530;font-family:inherit;font-size:16px}
+.tf-input::placeholder{color:#5F6C87}
 .tf-input:focus{outline:2px solid #0F54B3;outline-offset:1px;border-color:transparent;background:#FFFFFF}
 .tf-faq[data-open="0"] .tf-faq-a{display:none}
 .tf-faq-plus{transition:transform .2s ease}
@@ -62,8 +63,69 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 [hidden]{display:none !important}
 .tf-video video{display:block;width:100%;height:100%;object-fit:cover}
-.tf-chip:focus-visible,.tf-tab:focus-visible,.tf-btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #FF6F00;outline-offset:2px}
+.tf-chip:focus-visible,.tf-tab:focus-visible,.tf-btn:focus-visible,button:focus-visible,a:focus-visible,.tf-radio:focus-visible+.tf-chip{outline:3px solid #071331;outline-offset:2px;box-shadow:0 0 0 2px #FFFFFF}
 @media (max-width: 760px){body{padding-bottom:84px}}
+.tf-sr,.tf-radio{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.tf-daylab{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#cadastro,#planos{scroll-margin-top:88px}
+.tf-videobox{width:min(320px,calc(100vw - 48px));aspect-ratio:320/568}
+.tf-plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tf-plan{display:flex;flex-direction:column;gap:14px;padding:24px 20px;border-radius:22px;background:#F3F6FB;border:1px solid #E1E7F2}
+.tf-plan[data-main="1"]{background:#0F54B3;border-color:#0F54B3;color:#FFFFFF}
+.tf-plan-name{font-size:13px;font-weight:900;letter-spacing:.12em;color:#0F54B3}
+.tf-plan[data-main="1"] .tf-plan-name{color:#FFC9A0}
+.tf-plan-price{display:flex;align-items:baseline;gap:6px;font-size:30px;font-weight:900;line-height:1;white-space:nowrap}
+.tf-plan-price small{font-size:14px;font-weight:700;color:#4A5878}
+.tf-plan[data-main="1"] .tf-plan-price small{color:rgba(255,255,255,.9)}
+.tf-plan-cap{font-size:16px;font-weight:800}
+.tf-plan-note{margin:0;font-size:14.5px;line-height:1.5;color:#4A5878}
+.tf-plan[data-main="1"] .tf-plan-note{color:rgba(255,255,255,.92)}
+.tf-mcta{transition:transform .28s ease,visibility .28s}
+.tf-mcta[data-off="1"]{transform:translateY(110%);visibility:hidden}
+@media (max-width: 1080px){.tf-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width: 760px){
+.tf-hero{padding:36px 24px 112px !important;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),0 100%) !important}
+.tf-hero-visual{height:500px !important}
+.tf-daylab{position:static;display:block;width:auto;height:auto;margin:0 0 4px;overflow:visible;clip:auto;font-size:11.5px;font-weight:900;letter-spacing:.12em;opacity:.85}
+.tf-teste-grid{flex-direction:column;flex-wrap:nowrap !important;align-items:stretch !important;gap:24px !important}
+.tf-teste-info{display:contents !important}
+.tf-teste-info>p:first-child{align-self:flex-start}
+.tf-teste-card{flex:none !important;order:1}
+.tf-teste-steps{order:2;margin-top:8px !important}
+}
+@media (max-width: 640px){.tf-plans{grid-template-columns:minmax(0,1fr)}.tf-plan{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:20px}.tf-plan-name{flex:1 1 100%}.tf-plan-note{flex:1 1 100%}}
+@keyframes tf-rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:none}}
+@keyframes tf-slide{from{translate:0 18px}to{translate:none}}
+@keyframes tf-wipe{from{transform:skewX(-12deg) scaleX(0)}to{transform:skewX(-12deg) scaleX(1)}}
+@keyframes tf-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes tf-pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes tf-faq-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes tf-pulse{0%{box-shadow:0 0 0 0 rgba(255,111,0,.55)}100%{box-shadow:0 0 0 14px rgba(255,111,0,0)}}
+@media (prefers-reduced-motion: no-preference){
+.tf-hl::before{transform-origin:left center}
+.tf-hero-copy>*{animation:tf-slide .7s cubic-bezier(.2,.7,.2,1) both}
+.tf-hero-copy>*:nth-child(2){animation-delay:.06s}
+.tf-hero-copy>*:nth-child(3){animation-delay:.12s}
+.tf-hero-copy>*:nth-child(4){animation-delay:.18s}
+.tf-hero-copy>*:nth-child(5){animation-delay:.24s}
+.tf-hero .tf-hl::before{animation:tf-wipe .55s cubic-bezier(.2,.7,.2,1) .3s both}
+.tf-hero h1 .tf-hl:last-of-type::before{animation-delay:.5s}
+.tf-hero-panel{animation:tf-rise .8s cubic-bezier(.2,.7,.2,1) .15s both}
+.tf-hero-phone{animation:tf-rise .8s cubic-bezier(.2,.7,.2,1) .35s both}
+.tf-hero-card{animation:tf-rise .8s cubic-bezier(.2,.7,.2,1) .6s both}
+.tf-float{animation:tf-float 6s ease-in-out 1.4s infinite}
+.tf-live{animation:tf-pulse 1.8s ease-out infinite}
+.js .tf-rv{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--tf-d,0ms)}
+.js .tf-rv.tf-in{opacity:1;transform:none}
+.js .tf-rv .tf-hl::before{transform:skewX(-12deg) scaleX(0);transition:transform .55s cubic-bezier(.2,.7,.2,1) calc(var(--tf-d,0ms) + .3s)}
+.js .tf-rv.tf-in .tf-hl::before{transform:skewX(-12deg) scaleX(1)}
+.tf-pop{display:inline-block;animation:tf-pop .32s ease}
+.tf-faq[data-open="1"] .tf-faq-a{animation:tf-faq-in .25s ease}
+.tf-plan,.tf-bento>div{transition:transform .25s ease,box-shadow .25s ease}
+.tf-plan:hover,.tf-bento>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,40,90,.12)}
+.tf-btn .tf-i{transition:transform .18s ease}
+.tf-btn:hover .tf-i{transform:translateX(3px)}
+}
 </style>
 </head>
 <body>
@@ -77,58 +139,60 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <a href="#dia" style="color: rgba(255, 255, 255, 0.92)">Como funciona</a>
 <a href="#iarnold" style="color: rgba(255, 255, 255, 0.92)">iArnold</a>
 <a href="#funcoes" style="color: rgba(255, 255, 255, 0.92)">Funções</a>
+<a href="#planos" style="color: rgba(255, 255, 255, 0.92)">Planos</a>
 <a href="#duvidas" style="color: rgba(255, 255, 255, 0.92)">Dúvidas</a>
 </div>
-<a href="#teste" class="tf-btn" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 14px; background: #FF6F00; color: #050B1C; font-size: 15px; font-weight: 800; white-space: nowrap">Testar agora</a>
+<a href="#cadastro" class="tf-btn tf-hide-m" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 14px; background: #FF6F00; color: #050B1C; font-size: 15px; font-weight: 800; white-space: nowrap">Testar agora</a>
 </nav>
 </header>
 
 <main>
 
 <!-- HERO -->
-<section id="topo" style="position: relative; background: #0F54B3; color: #FFFFFF; padding: 64px 24px 160px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 88px), 0 100%); overflow: hidden">
+<section id="topo" class="tf-hero" style="position: relative; background: #0F54B3; color: #FFFFFF; padding: 64px 24px 160px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 88px), 0 100%); overflow: hidden">
 <svg aria-hidden="true" viewBox="0 0 320 340" width="760" height="808" style="position: absolute; right: -180px; top: -60px; opacity: 0.16">
 <polygon points="76,10 306,10 278,84 48,84" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></polygon>
 <polygon points="96,124 292,124 264,198 154,198 132,216 88,330 12,330 64,190" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></polygon>
 </svg>
 <div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div class="tf-hero-copy" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <div style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); font-size: 14px; font-weight: 700">
-<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6F00"></span>Acesso liberado pra personais
+<span class="tf-live" style="width: 8px; height: 8px; border-radius: 50%; background: #FF6F00"></span>Pra personal que atende online
 </div>
 <h1 style="margin: 0; font-size: clamp(44px, 5.8vw, 82px); line-height: 1.04; font-weight: 900; letter-spacing: -0.03em">Teu aluno <span class="tf-hl">no ritmo.</span><br>Tu <span class="tf-hl">no controle.</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: 19.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.94)">O app do personal que atende online. Prescrição com IA, acompanhamento de cada aluno e financeiro da consultoria num lugar só. Constância sem neura, pra ti e pra eles.</p>
+<p style="margin: 0; max-width: 560px; font-size: 19.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.94)">Prescrição com IA, acompanhamento de cada aluno e financeiro da consultoria num lugar só. Constância sem neura, pra ti e pra eles.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#teste" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 17px; font-weight: 800; box-shadow: 0 14px 34px rgba(5, 11, 28, 0.28)">Testar o TeuFit agora <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<a href="#cadastro" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 17px; font-weight: 800; box-shadow: 0 14px 34px rgba(5, 11, 28, 0.28)">Testar o TeuFit agora <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
 <a href="#demo" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 24px; border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, 0.55); color: #FFFFFF; font-size: 17px; font-weight: 700"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m8 5 11 7-11 7z" style="fill: currentColor"></path></svg>Ver o TeuFit em ação</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; color: rgba(255, 255, 255, 0.92)">
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" style="color: #FFB27A" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Cadastro em 1 minuto</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" style="color: #FFB27A" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Usa com teus alunos hoje mesmo</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" style="color: #FFC9A0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>14 dias com tudo liberado</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" style="color: #FFC9A0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Sem cartão de crédito</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" style="color: #FFC9A0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Usa com teus alunos hoje mesmo</span>
 </div>
 </div>
 
 <div style="flex: 1 1 460px; min-width: 0; display: flex; justify-content: center">
-<div style="position: relative; width: 100%; max-width: 520px; height: 580px">
+<div class="tf-hero-visual" style="position: relative; width: 100%; max-width: 520px; height: 580px">
 <div aria-hidden="true" style="position: absolute; left: -18px; top: 0; width: 220px; height: 64px; background: #FF6F00; transform: skewX(-20deg); border-radius: 8px"></div>
-<div style="position: absolute; left: 0; top: 40px; width: 84%; max-width: 430px">
+<div class="tf-hero-panel" style="position: absolute; left: 0; top: 40px; width: 84%; max-width: 430px">
 <span style="position: absolute; left: 16px; top: -30px; z-index: 2; padding: 5px 10px; border-radius: 8px; background: #071331; color: #FFFFFF; font-size: 11.5px; font-weight: 900; letter-spacing: 0.12em">PAINEL DO PERSONAL</span>
-<img width="992" height="744" fetchpriority="high" src="assets/img/painel-rotina.png" alt="Painel do personal no TeuFit com a rotina Protocolo 01 e os exercícios do dia" style="display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 40px 80px rgba(5, 11, 28, 0.4)">
+<img width="992" height="744" fetchpriority="high" src="assets/img/painel-rotina.webp" alt="Painel do personal no TeuFit com a rotina Protocolo 01 e os exercícios do dia" style="display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 40px 80px rgba(5, 11, 28, 0.4)">
 </div>
 <div class="tf-hero-phone" style="position: absolute; right: 8px; bottom: 0">
 <span style="position: absolute; left: 50%; top: -16px; transform: translateX(-50%); z-index: 4; padding: 5px 10px; border-radius: 8px; background: #FF6F00; color: #050B1C; font-size: 11.5px; font-weight: 900; letter-spacing: 0.12em; white-space: nowrap">APP DO ALUNO</span>
-<div role="img" aria-label="Tela inicial do app TeuFit com o treino do dia" style="transform: rotate(3deg)">
+<div role="img" class="tf-float" aria-label="Tela inicial do app TeuFit com o treino do dia" style="transform: rotate(3deg)">
 <div style="position: relative; width: 252px; height: 520px; border-radius: 42px; background: #0A0F1E; padding: 9px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(5, 11, 28, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.12)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #F8F9FB">
 <div style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; border-radius: 20px; background: #0A0F1E; z-index: 3"></div>
-<img width="720" height="1489" src="assets/img/app-aluno-inicio.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<img width="480" height="993" src="assets/img/app-aluno-inicio.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
 </div>
 </div>
 </div>
 </div>
 
-<div class="tf-hide-m" style="position: absolute; left: 0; bottom: 36px; z-index: 5; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; background: #FFFFFF; color: #0B1530; box-shadow: 0 18px 40px rgba(5, 11, 28, 0.3)">
+<div class="tf-hide-m tf-hero-card" style="position: absolute; left: 0; bottom: 36px; z-index: 5; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; background: #FFFFFF; color: #0B1530; box-shadow: 0 18px 40px rgba(5, 11, 28, 0.3)">
 <span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: #0F54B3"><svg class="tf-i" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 8V4H8"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M2 14h2M20 14h2M15 13v2M9 13v2"></path></svg>iArnold · briefing de hoje</span>
 <img width="260" height="114" src="assets/img/painel-iarnold-card.png" alt="Card do iArnold: 3 alunos com progresso estagnado, sem evolução há 14 dias ou mais" style="display: block; width: 236px; height: auto; border-radius: 12px">
 </div>
@@ -154,9 +218,9 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </div>
 <div style="flex: 0 1 auto; margin: 0 auto; position: relative">
 <div aria-hidden="true" style="position: absolute; left: -36px; top: 40px; width: 120px; height: 44px; background: #FF6F00; transform: skewX(-20deg); border-radius: 6px"></div>
-<div style="position: relative; width: 320px; height: 568px; border-radius: 28px; overflow: hidden; background: #071331; box-shadow: 0 40px 80px rgba(7, 19, 49, 0.35)">
+<div class="tf-videobox" id="tf-player" style="position: relative; border-radius: 28px; overflow: hidden; background: #071331; box-shadow: 0 40px 80px rgba(7, 19, 49, 0.35)">
 <div class="tf-video" data-video="0" style="width: 100%; height: 100%">
-<video src="assets/video/reel-montar-treino.mp4" poster="assets/video/reel-montar-treino-capa.jpg" controls="controls" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" aria-label="Reel: montar o treino em duas etapas" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #071331"></video>
+<video src="assets/video/reel-montar-treino.mp4" poster="assets/video/reel-montar-treino-capa.jpg" controls="controls" muted="muted" loop="loop" playsinline="playsinline" preload="none" aria-label="Reel: montar o treino em duas etapas" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #071331"></video>
 </div>
 <div class="tf-video" data-video="1" hidden style="width: 100%; height: 100%">
 <video src="assets/video/reel-iarnold.mp4" poster="assets/video/reel-iarnold-capa.jpg" controls="controls" muted="muted" loop="loop" playsinline="playsinline" preload="none" aria-label="Reel: iArnold criando uma rotina" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #071331"></video>
@@ -188,38 +252,38 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 
 <div class="tf-dayrow">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: #0B1530"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" style="color: #0F54B3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>06:40</div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878">"Qual é o treino de hoje?" Uma fila de mensagens no WhatsApp antes do café.</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 600">O aluno abre o app e o treino do dia já tá lá, com séries, cargas e descanso.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878"><span class="tf-daylab">SEM TEUFIT</span>"Qual é o treino de hoje?" Uma fila de mensagens no WhatsApp antes do café.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 700"><span class="tf-daylab">COM TEUFIT</span>O aluno abre o app e o treino do dia já tá lá, com séries, cargas e descanso.</span></div>
 </div>
 
 <div class="tf-dayrow">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: #0B1530"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" style="color: #0F54B3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>10:00</div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878">Três fichas novas pra montar do zero. Lá se vai a manhã inteira.</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 600">O iArnold monta as rotinas. Tu revisa, ajusta o que quiser e aprova.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878"><span class="tf-daylab">SEM TEUFIT</span>Três fichas novas pra montar do zero. Lá se vai a manhã inteira.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 700"><span class="tf-daylab">COM TEUFIT</span>O iArnold monta as rotinas. Tu revisa, ajusta o que quiser e aprova.</span></div>
 </div>
 
 <div class="tf-dayrow">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: #0B1530"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" style="color: #0F54B3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>15:00</div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878">Será que a Júlia sumiu? Tu só descobre quando o plano vence.</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 600">Frequência e adesão de cada aluno à vista. Dá pra agir antes do aluno sumir.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878"><span class="tf-daylab">SEM TEUFIT</span>Será que a Júlia sumiu? Tu só descobre quando o plano vence.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 700"><span class="tf-daylab">COM TEUFIT</span>Frequência e adesão de cada aluno à vista. Dá pra agir antes do aluno sumir.</span></div>
 </div>
 
-<div class="tf-dayrow">
+<div class="tf-dayrow tf-hide-m">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: #0B1530"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" style="color: #0F54B3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>19:30</div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878">O app trava bem na hora do treino. E quem fica exposto na frente do aluno é tu.</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 600">App leve e fluido, aprovado pelos alunos no beta. Estabilidade aqui é prioridade.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878"><span class="tf-daylab">SEM TEUFIT</span>O app trava bem na hora do treino. E quem fica exposto na frente do aluno é tu.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 700"><span class="tf-daylab">COM TEUFIT</span>App leve e fluido, testado no beta com alunos de verdade. Estabilidade aqui é prioridade.</span></div>
 </div>
 
-<div class="tf-dayrow">
+<div class="tf-dayrow tf-hide-m">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: #0B1530"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" style="color: #0F54B3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>22:00</div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878">Lembrete de treino, pedido de feedback, mensagem de retorno. Tudo digitado na mão.</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 600">Mensagens, lembretes e tarefas repetitivas saem no automático. Tu vai dormir.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EEF1F6; color: #6B7893; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></span><span style="font-size: 16px; line-height: 1.55; color: #4A5878"><span class="tf-daylab">SEM TEUFIT</span>Pedido de feedback, conferir quem treinou, resumo do dia. Tudo feito na mão.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #0F54B3; color: #FFFFFF"><span style="width: 26px; height: 26px; border-radius: 8px; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center; flex: none"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size: 16px; line-height: 1.55; font-weight: 700"><span class="tf-daylab">COM TEUFIT</span>O pedido de feedback sai sozinho no fim do ciclo e o briefing do iArnold te espera pronto. Tu vai dormir.</span></div>
 </div>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E7F2">
 <p style="margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 900">Sai do improviso. Entra no ritmo.</p>
-<a href="#teste" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800">Quero essa rotina <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<a href="#cadastro" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800">Quero essa rotina <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
 </div>
 </div>
 </section>
@@ -238,21 +302,21 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <h2 style="margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.06; font-weight: 900; letter-spacing: -0.02em">O iArnold trabalha. <span class="tf-hl">Tu aprova.</span></h2>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 18.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.94)">Pensa num funcionário que monta rotinas, verifica progressões, troca exercícios, acompanha a adesão e cuida das mensagens. Esse é o iArnold. E nada chega no aluno sem o teu ok.</p>
+<p style="margin: 0; font-size: 18.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.94)">Pensa num funcionário que monta rotinas, verifica progressões, troca exercícios, acompanha a adesão e te entrega o resumo dos alunos. Esse é o iArnold. E nada chega no aluno sem o teu ok.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Prescreve e cria rotinas</span>
 <span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Verifica progressões</span>
 <span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Troca exercícios</span>
 <span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Analisa adesão e feedbacks</span>
-<span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Automatiza mensagens e lembretes</span>
+<span style="padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 14.5px; font-weight: 700">Briefing dos teus alunos</span>
 </div>
 </div>
 </div>
 <div style="width: 100%; max-width: 1000px; margin: 0 auto; box-sizing: border-box; padding: clamp(10px, 2vw, 20px); border-radius: 26px; background: #F2F5F9; box-shadow: 0 40px 90px rgba(5, 11, 28, 0.35); display: flex; flex-direction: column; gap: 12px">
-<img width="1174" height="302" loading="lazy" decoding="async" src="assets/img/painel-iarnold-briefing.png" alt="Painel do iArnold com o briefing dos alunos: ativos, progresso estagnado, inativos e adesão geral" style="display: block; width: 100%; height: auto; border-radius: 14px">
-<img width="1125" height="572" loading="lazy" decoding="async" src="assets/img/painel-iarnold-analise.png" alt="Análise do iArnold sobre um aluno nos últimos 90 dias, com frequência, evolução de carga e sugestões" style="display: block; width: 100%; height: auto; border-radius: 14px">
+<picture><source media="(max-width: 640px)" srcset="assets/img/painel-iarnold-briefing-m.webp" width="540" height="126"><img width="1174" height="302" loading="lazy" decoding="async" src="assets/img/painel-iarnold-briefing.png" alt="Painel do iArnold com o briefing dos alunos: ativos, progresso estagnado, inativos e adesão geral" style="display: block; width: 100%; height: auto; border-radius: 14px"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/img/painel-iarnold-analise-m.webp" width="500" height="242"><img width="1125" height="572" loading="lazy" decoding="async" src="assets/img/painel-iarnold-analise.webp" alt="Análise do iArnold sobre um aluno nos últimos 90 dias, com frequência, evolução de carga e sugestões" style="display: block; width: 100%; height: auto; border-radius: 14px"></picture>
 </div>
-<p style="margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 800; color: #FFFFFF; text-align: center"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" style="color: #FFB27A" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Ele analisa e sugere. Quem decide é tu.</p>
+<p style="margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 800; color: #FFFFFF; text-align: center"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" style="color: #FFC9A0" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Ele analisa e sugere. Quem decide é tu.</p>
 </div>
 </section>
 
@@ -286,7 +350,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 
 <div class="tf-bb" style="padding: 28px; border-radius: 24px; background: #0F54B3; color: #FFFFFF; display: flex; flex-direction: column; gap: 20px; overflow: hidden">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: #FFB27A">PRO ALUNO</span>
+<span style="font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: #FFC9A0">PRO ALUNO</span>
 <h3 style="margin: 0; font-size: 22px; font-weight: 900">Treino do dia na palma da mão</h3>
 <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.92)">Vídeo do exercício, séries, cargas e descanso na tela, com registro a cada série. Tu enxerga a adesão sem perguntar.</p>
 </div>
@@ -294,7 +358,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="position: relative; width: 236px; height: 490px; border-radius: 40px; background: #0A0F1E; padding: 9px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(5, 11, 28, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.12)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #F8F9FB">
 <div style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 76px; height: 22px; border-radius: 20px; background: #0A0F1E; z-index: 3"></div>
-<img width="720" height="1491" loading="lazy" decoding="async" src="assets/img/app-aluno-treino.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<img width="480" height="994" loading="lazy" decoding="async" src="assets/img/app-aluno-treino.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
 </div>
 </div>
 </div>
@@ -328,7 +392,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="position: relative; width: 236px; height: 490px; border-radius: 40px; background: #0A0F1E; padding: 9px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(5, 11, 28, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.12)">
 <div style="position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #F8F9FB">
 <div style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 76px; height: 22px; border-radius: 20px; background: #0A0F1E; z-index: 3"></div>
-<img width="720" height="1483" loading="lazy" decoding="async" src="assets/img/app-aluno-anamnese.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<img width="480" height="989" loading="lazy" decoding="async" src="assets/img/app-aluno-anamnese.webp" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
 </div>
 </div>
 </div>
@@ -340,7 +404,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <h3 style="margin: 0; font-size: 20px; font-weight: 900">Financeiro da consultoria</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5878">Teus planos cadastrados e organizados num lugar só. Sem caderninho.</p>
 </div>
-<img width="1173" height="339" loading="lazy" decoding="async" src="assets/img/painel-financeiro.png" alt="Tela do financeiro com os planos da consultoria cadastrados" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #E1E7F2; box-shadow: 0 12px 30px rgba(15, 40, 90, 0.08); margin-top: auto">
+<picture style="margin-top: auto"><source media="(max-width: 640px)" srcset="assets/img/painel-financeiro-m.webp" width="384" height="316"><img width="1173" height="339" loading="lazy" decoding="async" src="assets/img/painel-financeiro.png" alt="Tela do financeiro com os planos da consultoria cadastrados" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #E1E7F2; box-shadow: 0 12px 30px rgba(15, 40, 90, 0.08)"></picture>
 </div>
 
 <div class="tf-bg" style="padding: 26px; border-radius: 24px; background: #F3F6FB; display: flex; flex-direction: column; gap: 16px">
@@ -357,7 +421,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </section>
 
 <!-- MANIFESTO -->
-<section style="position: relative; background: #071331; color: #FFFFFF; padding: 152px 24px 112px; clip-path: polygon(0 64px, 100% 0, 100% 100%, 0 100%); overflow: hidden">
+<section class="tf-hide-m" style="position: relative; background: #071331; color: #FFFFFF; padding: 152px 24px 112px; clip-path: polygon(0 64px, 100% 0, 100% 100%, 0 100%); overflow: hidden">
 <div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #8FB8FF"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>NO QUE A GENTE ACREDITA</p>
@@ -401,7 +465,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <span style="font-size: 15px; color: #4A5878">Personal e fundador do TeuFit</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
-<span style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #E4EDFB; color: #0B3F8A; font-size: 14px; font-weight: 800"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Beta com alunos aprovado</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #E4EDFB; color: #0B3F8A; font-size: 14px; font-weight: 800"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Testado no beta com alunos reais</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #E4EDFB; color: #0B3F8A; font-size: 14px; font-weight: 800"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Construído junto com personais</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; background: #E4EDFB; color: #0B3F8A; font-size: 14px; font-weight: 800"><svg class="tf-i" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Estabilidade como prioridade</span>
 </div>
@@ -414,17 +478,17 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #0F54B3"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>FAZ A CONTA</p>
-<h2 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em">Quanto tu cresce <span class="tf-hl">em 1 ano?</span></h2>
-<p style="margin: 0; max-width: 620px; font-size: 18.5px; line-height: 1.6; color: #4A5878">Se entrar 1 aluno novo por mês e todo mundo ficar, a conta é essa. Muda os números e vê a tua.</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em">Quanto custa cada aluno <span class="tf-hl">que some?</span></h2>
+<p style="margin: 0; max-width: 620px; font-size: 18.5px; line-height: 1.6; color: #4A5878">Se 1 aluno sair por mês e ninguém entrar no lugar, a conta é essa. Muda os números e vê a tua.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; border-radius: 28px; background: #FFFFFF; border: 1px solid #E1E7F2; box-shadow: 0 30px 70px rgba(15, 40, 90, 0.08)">
 <div style="flex: 1 1 380px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span id="tf-keep-label" style="font-size: 16px; font-weight: 800">Alunos novos por mês</span>
+<span id="tf-keep-label" style="font-size: 16px; font-weight: 800">Alunos que saem por mês</span>
 <div role="group" aria-labelledby="tf-keep-label" style="display: flex; align-items: center; gap: 14px">
-<button type="button" aria-label="Diminuir" id="tf-keep-down" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #C9D4E8; background: #FFFFFF; color: #0B1530; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button type="button" aria-label="Diminuir" id="tf-keep-down" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #7E8CAA; background: #FFFFFF; color: #0B1530; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
 <span aria-live="polite" style="min-width: 56px; text-align: center; font-size: 40px; font-weight: 900; color: #0F54B3"><span data-bind="keep">1</span></span>
-<button type="button" aria-label="Aumentar" id="tf-keep-up" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #C9D4E8; background: #FFFFFF; color: #0B1530; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+<button type="button" aria-label="Aumentar" id="tf-keep-up" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #7E8CAA; background: #FFFFFF; color: #0B1530; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
 </div>
 </div>
 <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px">
@@ -438,19 +502,41 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </fieldset>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; padding: 32px; border-radius: 20px; background: #0F54B3; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center; gap: 18px">
-<span style="font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #FFB27A">NO FIM DE 12 MESES</span>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(36px, 4vw, 52px); font-weight: 900; line-height: 1">+<span data-bind="keepYear">12</span> alunos</span><span style="font-size: 16px; color: rgba(255, 255, 255, 0.92)">ativos na tua consultoria</span></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(36px, 4vw, 52px); font-weight: 900; line-height: 1">+R$ <span data-bind="gainMonth">3.000</span></span><span style="font-size: 16px; color: rgba(255, 255, 255, 0.92)">de faturamento a mais por mês</span></div>
-<div style="padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 16px; font-weight: 800">Somando o ano todo: R$ <span data-bind="gainYear">19.500</span> a mais</div>
-<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.85)">Conta simples: <span data-bind="keep">1</span> <span data-bind="alunoWord">aluno novo</span> por mês, mensalidade de R$ <span data-bind="ticket">250</span> e ninguém saindo.</p>
+<span style="font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #FFC9A0">NO FIM DE 12 MESES</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(36px, 4vw, 52px); font-weight: 900; line-height: 1">−<span data-bind="keepYear">12</span> alunos</span><span style="font-size: 16px; color: rgba(255, 255, 255, 0.92)">a menos na tua consultoria</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: clamp(36px, 4vw, 52px); font-weight: 900; line-height: 1; white-space: nowrap">−R$&nbsp;<span data-bind="gainMonth">3.000</span></span><span style="font-size: 16px; color: rgba(255, 255, 255, 0.92)">de faturamento a menos por mês</span></div>
+<div style="padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); font-size: 16px; font-weight: 800">Somando o ano todo: <span style="white-space: nowrap">R$&nbsp;<span data-bind="gainYear">19.500</span></span> que deixam de entrar</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.85)">Conta simples: <span data-bind="keep">1</span> <span data-bind="alunoWord">aluno saindo</span> por mês, mensalidade de R$&nbsp;<span data-bind="ticket">250</span> e ninguém entrando no lugar.</p>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 28px 32px; border-radius: 24px; background: #071331; color: #FFFFFF">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; line-height: 1.2">Essa conta só fecha se o aluno <span class="tf-hl">ficar.</span></p>
+<p style="margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 900; line-height: 1.2">Essa conta muda quando o aluno <span class="tf-hl">fica.</span></p>
 <p style="margin: 0; font-size: 16.5px; line-height: 1.6; color: #B8C4DC">É pra isso que o TeuFit existe. Treino no app, frequência à vista e o iArnold mostrando quem esfriou. Tudo feito pra teu aluno ficar por muito tempo.</p>
 </div>
-<a href="#teste" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800; white-space: nowrap">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<a href="#cadastro" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800; white-space: nowrap">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+</div>
+</div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" style="padding: clamp(80px, 9vw, 120px) 24px calc(clamp(80px, 9vw, 120px) + 56px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #0F54B3"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>PLANOS</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em">Começa grátis. Paga pelo <span class="tf-hl">teu tamanho.</span></h2>
+<p style="margin: 0; font-size: 18.5px; line-height: 1.6; color: #4A5878">Tu testa tudo por 14 dias, sem cartão. Depois escolhe o plano pelo número de alunos ativos, ou segue no grátis.</p>
+</div>
+<div class="tf-plans">
+<div class="tf-plan"><span class="tf-plan-name">GRÁTIS</span><span class="tf-plan-price">R$&nbsp;0</span><span class="tf-plan-cap">Até 3 alunos ativos</span><p class="tf-plan-note">Prescrição, app do aluno e acompanhamento. Sem iArnold.</p></div>
+<div class="tf-plan"><span class="tf-plan-name">STARTER</span><span class="tf-plan-price">R$&nbsp;19,90<small>/mês</small></span><span class="tf-plan-cap">Até 10 alunos ativos</span><p class="tf-plan-note">Tudo do grátis, com o iArnold.</p></div>
+<div class="tf-plan" data-main="1"><span class="tf-plan-name">PRO</span><span class="tf-plan-price">R$&nbsp;49,90<small>/mês</small></span><span class="tf-plan-cap">Até 30 alunos ativos</span><p class="tf-plan-note">Pra consultoria que já roda todo mês.</p></div>
+<div class="tf-plan"><span class="tf-plan-name">PLATINUM</span><span class="tf-plan-price">R$&nbsp;99,90<small>/mês</small></span><span class="tf-plan-cap">Até 100 alunos ativos</span><p class="tf-plan-note">Pra quem já vive da consultoria online.</p></div>
+<div class="tf-plan"><span class="tf-plan-name">DIAMOND</span><span class="tf-plan-price">R$&nbsp;149,90<small>/mês</small></span><span class="tf-plan-cap">Alunos ilimitados</span><p class="tf-plan-note">Sem teto de alunos e com mais uso do iArnold.</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 28px; border-radius: 20px; background: #F3F6FB; border: 1px solid #E1E7F2">
+<p style="margin: 0; flex: 1 1 420px; font-size: 16.5px; line-height: 1.6; color: #4A5878"><strong style="color: #0B1530">No anual tu paga 10 meses e usa 12.</strong> Pagamento no cartão ou no Pix, e tu cancela quando quiser.</p>
+<a href="#cadastro" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800; white-space: nowrap">Começar meus 14 dias <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
 </div>
 </div>
 </section>
@@ -461,19 +547,19 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <polygon points="76,10 306,10 278,84 48,84" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></polygon>
 <polygon points="96,124 292,124 264,198 154,198 132,216 88,330 12,330 64,190" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></polygon>
 </svg>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 8px">
+<div class="tf-teste-grid" style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px">
+<div class="tf-teste-info" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 8px">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.92)"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>TESTE AGORA</p>
 <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.08; font-weight: 900; letter-spacing: -0.02em">Bora testar o TeuFit <span class="tf-hl">com teus alunos?</span></h2>
-<p style="margin: 0; font-size: 18.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.94)">Preenche em 1 minuto e começa a usar na hora.</p>
-<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px">
+<p style="margin: 0; font-size: 18.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.94)">Preenche em 1 minuto, cria tua conta e começa a usar na hora. São 14 dias com tudo liberado, sem cartão.</p>
+<div class="tf-teste-steps" style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px">
 <div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: #0F54B3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Faz teu cadastro</span><span style="font-size: 15px; color: rgba(255, 255, 255, 0.88)">Nome, WhatsApp e quantos alunos tu tem. Leva 1 minuto.</span></span></div>
-<div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: #0F54B3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Entra no TeuFit</span><span style="font-size: 15px; color: rgba(255, 255, 255, 0.88)">Teu acesso chega na hora, no teu WhatsApp.</span></span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: #0F54B3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Cria tua conta</span><span style="font-size: 15px; color: rgba(255, 255, 255, 0.88)">E-mail e senha, direto no navegador. Sem cartão.</span></span></div>
 <div style="display: flex; gap: 14px; align-items: flex-start"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FF6F00; color: #050B1C; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800">Coloca teus alunos no app</span><span style="font-size: 15px; color: rgba(255, 255, 255, 0.88)">Monta o primeiro treino e já acompanha a execução.</span></span></div>
 </div>
 </div>
 
-<div style="flex: 1 1 460px; min-width: 0; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: #FFFFFF; color: #0B1530; box-shadow: 0 40px 90px rgba(5, 11, 28, 0.35)">
+<div id="cadastro" class="tf-teste-card" style="flex: 1 1 460px; min-width: 0; padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: #FFFFFF; color: #0B1530; box-shadow: 0 40px 90px rgba(5, 11, 28, 0.35)">
 <div id="tf-form-wrap">
 <form id="tf-form" action="#" method="post" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 4px">
@@ -483,25 +569,23 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <label for="tf-nome" style="font-size: 14.5px; font-weight: 800">Teu nome</label>
-<input id="tf-nome" name="nome" type="text" class="tf-input" placeholder="Como tu quer ser chamado" autocomplete="name" required="required">
+<input id="tf-nome" name="nome" type="text" class="tf-input" placeholder="Teu nome ou apelido" autocomplete="name" required="required">
 </div>
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px">
 <label for="tf-whats" style="font-size: 14.5px; font-weight: 800">WhatsApp</label>
-<input id="tf-whats" name="whatsapp" type="tel" class="tf-input" placeholder="(00) 00000-0000" autocomplete="tel" required="required">
+<input id="tf-whats" name="whatsapp" type="tel" class="tf-input" placeholder="(00) 00000-0000" autocomplete="tel-national" inputmode="numeric" required="required">
 </div>
 </div>
 <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
 <legend style="padding: 0; margin-bottom: 10px; font-size: 14.5px; font-weight: 800">Quantos alunos ativos tu tem hoje?</legend>
-<input type="hidden" name="alunos" id="tf-alunos" value="">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="tf-chip" data-alunos="ate-10" data-on="0" aria-pressed="false">Até 10</button>
-<button type="button" class="tf-chip" data-alunos="11-a-30" data-on="0" aria-pressed="false">11 a 30</button>
-<button type="button" class="tf-chip" data-alunos="31-a-60" data-on="0" aria-pressed="false">31 a 60</button>
-<button type="button" class="tf-chip" data-alunos="mais-de-60" data-on="0" aria-pressed="false">Mais de 60</button>
+<input class="tf-radio" type="radio" name="alunos" id="tf-al-0" value="ate-10"><label class="tf-chip" for="tf-al-0">Até 10</label>
+<input class="tf-radio" type="radio" name="alunos" id="tf-al-1" value="11-a-30"><label class="tf-chip" for="tf-al-1">11 a 30</label>
+<input class="tf-radio" type="radio" name="alunos" id="tf-al-2" value="31-a-60"><label class="tf-chip" for="tf-al-2">31 a 60</label>
+<input class="tf-radio" type="radio" name="alunos" id="tf-al-3" value="mais-de-60"><label class="tf-chip" for="tf-al-3">Mais de 60</label>
 </div>
 <p id="tf-alunos-erro" role="alert" hidden style="margin: 0; font-size: 13.5px; font-weight: 700; color: #B3261E">Escolhe uma opção pra gente te conhecer melhor.</p>
 </fieldset>
-<p id="tf-envio-erro" role="alert" hidden style="margin: 0; font-size: 14px; font-weight: 700; color: #B3261E; text-align: center">Não deu pra enviar agora. Tenta de novo em instantes ou chama a gente no WhatsApp.</p>
 <button type="submit" class="tf-btn" style="margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 28px; border: 0; border-radius: 16px; background: #FF6F00; color: #050B1C; font-family: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Começar meu teste <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
 <p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5878; text-align: center">Zero spam. A gente só usa teus dados pra falar do TeuFit. <a href="politica-de-privacidade.html" style="color: #0F54B3; text-decoration: underline">Política de privacidade</a></p>
 </form>
@@ -509,9 +593,10 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div id="tf-sent" hidden>
 <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 48px 8px">
 <span style="width: 68px; height: 68px; border-radius: 50%; background: #FF6F00; color: #050B1C; display: flex; align-items: center; justify-content: center"><svg class="tf-i" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-<h3 style="margin: 0; font-size: 26px; font-weight: 900">Pronto, tu tá dentro!</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878; max-width: 380px">Teu acesso tá chegando no teu WhatsApp. Já dá pra montar o primeiro treino.</p>
-<button type="button" id="tf-reset" style="margin-top: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px; background: #FFFFFF; border: 1px solid #C9D4E8; color: #0B1530; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Fazer outro cadastro</button>
+<h3 id="tf-sent-title" tabindex="-1" style="margin: 0; font-size: 26px; font-weight: 900; outline: none">Boa! Agora cria tua conta.</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878; max-width: 380px">Falta só e-mail e senha. Em 1 minuto tu já tá montando o primeiro treino.</p>
+<a href="https://app.teufit.com.br/signup" class="tf-btn" style="margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 17px; font-weight: 800">Criar minha conta agora <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<p style="margin: 0; font-size: 13.5px; color: #4A5878">14 dias com tudo liberado. Sem cartão.</p>
 </div>
 </div>
 </div>
@@ -524,7 +609,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #0F54B3"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>DÚVIDAS</p>
 <h2 style="margin: 0; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em">Antes de começar</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878">Ficou alguma coisa? Chama a gente no WhatsApp.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878">Ficou alguma coisa? <a href="https://wa.me/5500000000000" data-whatsapp target="_blank" rel="noopener" style="text-decoration: underline">Chama a gente no WhatsApp.</a></p>
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #E1E7F2">
 <div class="tf-faq" data-open="1" style="border-bottom: 1px solid #E1E7F2">
@@ -537,19 +622,15 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </div>
 <div class="tf-faq" data-open="0" style="border-bottom: 1px solid #E1E7F2">
 <button type="button" data-faq="2" aria-expanded="false" aria-controls="tf-faq-a2" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; background: none; border: 0; color: #0B1530; font-family: inherit; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer"><span>Como funciona o teste?</span><svg class="tf-i tf-faq-plus" viewBox="0 0 24 24" width="22" height="22" style="color: #0F54B3" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
-<div class="tf-faq-a" id="tf-faq-a2" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Tu faz o cadastro, recebe teu acesso na hora e já pode usar o app com teus alunos.</div>
+<div class="tf-faq-a" id="tf-faq-a2" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Tu faz o cadastro, cria tua conta e usa tudo por 14 dias com teus alunos, sem cartão. Quando o teste acaba, tu escolhe um plano ou segue no grátis com até 3 alunos.</div>
 </div>
 <div class="tf-faq" data-open="0" style="border-bottom: 1px solid #E1E7F2">
-<button type="button" data-faq="3" aria-expanded="false" aria-controls="tf-faq-a3" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; background: none; border: 0; color: #0B1530; font-family: inherit; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer"><span>Quais são os benefícios de pioneiro?</span><svg class="tf-i tf-faq-plus" viewBox="0 0 24 24" width="22" height="22" style="color: #0F54B3" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
-<div class="tf-faq-a" id="tf-faq-a3" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Quem entra nessa fase garante condições exclusivas. A gente te conta tudo assim que tu entrar.</div>
+<button type="button" data-faq="3" aria-expanded="false" aria-controls="tf-faq-a3" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; background: none; border: 0; color: #0B1530; font-family: inherit; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer"><span>Quanto custa depois do teste?</span><svg class="tf-i tf-faq-plus" viewBox="0 0 24 24" width="22" height="22" style="color: #0F54B3" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+<div class="tf-faq-a" id="tf-faq-a3" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Tem plano grátis pra até 3 alunos ativos e planos pagos a partir de R$&nbsp;19,90 por mês, conforme o teu número de alunos. Tá tudo em <a href="#planos" style="text-decoration: underline">Planos</a>.</div>
 </div>
 <div class="tf-faq" data-open="0" style="border-bottom: 1px solid #E1E7F2">
 <button type="button" data-faq="4" aria-expanded="false" aria-controls="tf-faq-a4" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; background: none; border: 0; color: #0B1530; font-family: inherit; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer"><span>Meu aluno precisa baixar um app?</span><svg class="tf-i tf-faq-plus" viewBox="0 0 24 24" width="22" height="22" style="color: #0F54B3" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
 <div class="tf-faq-a" id="tf-faq-a4" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Sim. Teu aluno usa o app do TeuFit pra ver o treino do dia, registrar cada execução e acompanhar a frequência do mês.</div>
-</div>
-<div class="tf-faq" data-open="0" style="border-bottom: 1px solid #E1E7F2">
-<button type="button" data-faq="5" aria-expanded="false" aria-controls="tf-faq-a5" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; background: none; border: 0; color: #0B1530; font-family: inherit; font-size: 18px; font-weight: 800; text-align: left; cursor: pointer"><span>O TeuFit vai ter área de nutrição?</span><svg class="tf-i tf-faq-plus" viewBox="0 0 24 24" width="22" height="22" style="color: #0F54B3" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
-<div class="tf-faq-a" id="tf-faq-a5" style="padding: 0 40px 24px 0; font-size: 16.5px; line-height: 1.65; color: #4A5878">Tá chegando. A nutri monta o plano pelo dashboard e o aluno vê tudo direto na home do app.</div>
 </div>
 </div>
 </div>
@@ -565,7 +646,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <h2 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -0.02em">Bora colocar tua consultoria <span class="tf-hl">no ritmo?</span></h2>
 <p style="margin: 0; font-size: 18.5px; line-height: 1.6; color: #B8C4DC">Constância sem neura, pra ti e pros teus alunos. O treino do teu jeito.</p>
 </div>
-<a href="#teste" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 30px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 17px; font-weight: 800">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<a href="#cadastro" class="tf-btn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 30px; border-radius: 16px; background: #FF6F00; color: #050B1C; font-size: 17px; font-weight: 800">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-top: 32px; border-top: 1px solid rgba(143, 184, 255, 0.16)">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -583,8 +664,8 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 
 <a href="https://wa.me/5500000000000" data-whatsapp target="_blank" rel="noopener" class="tf-btn tf-float-cta" aria-label="Falar com o time do TeuFit no WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #0B1530; font-size: 15px; font-weight: 800; box-shadow: 0 14px 34px rgba(5, 11, 28, 0.25); border: 1px solid #E1E7F2"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" style="color: #0F54B3" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>Fala com a gente</a>
 
-<div class="tf-mcta" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px 16px; background: rgba(255, 255, 255, 0.96); border-top: 1px solid #E1E7F2; box-shadow: 0 -10px 30px rgba(5, 11, 28, 0.12)">
-<a href="#teste" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 14px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+<div class="tf-mcta" data-off="1" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px 16px; background: rgba(255, 255, 255, 0.96); border-top: 1px solid #E1E7F2; box-shadow: 0 -10px 30px rgba(5, 11, 28, 0.12)">
+<a href="#cadastro" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 14px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
 </div>
 
 </div>
@@ -615,6 +696,7 @@ var TEUFIT_CONFIG = {
   var C = TEUFIT_CONFIG;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var calmo = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- Origem do visitante (UTM e clique do Google Ads) ---------- */
   var TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
@@ -648,6 +730,12 @@ var TEUFIT_CONFIG = {
         b.setAttribute('data-on', on ? '1' : '0');
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      // why: no celular as abas ficam acima do player, sem isso a troca acontece fora da tela
+      var player = $('#tf-player');
+      if (player) {
+        var r = player.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) player.scrollIntoView({ block: 'center', behavior: calmo ? 'auto' : 'smooth' });
+      }
       videos.forEach(function (box) {
         var on = box.getAttribute('data-video') === n;
         var v = $('video', box);
@@ -664,9 +752,21 @@ var TEUFIT_CONFIG = {
       });
     });
   });
-  // garante o primeiro vídeo mudo (alguns navegadores só tocam sozinho assim)
+  // why: o primeiro vídeo só baixa e toca quando aparece na tela, e nunca sozinho pra quem pediu menos movimento
   var first = $('[data-video="0"] video');
-  if (first) { first.muted = true; }
+  if (first) {
+    first.muted = true;
+    if (!calmo && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          obs.disconnect();
+          var p = first.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      }, { threshold: 0.35 }).observe(first);
+    }
+  }
 
   /* ---------- Dúvidas ---------- */
   $$('[data-faq]').forEach(function (btn) {
@@ -689,18 +789,26 @@ var TEUFIT_CONFIG = {
   var calc = { keep: 1, ticket: 250 };
   var fmt = function (n) { return Number(n).toLocaleString('pt-BR'); };
   function renderCalc() {
-    var set = function (k, v) { $$('[data-bind="' + k + '"]').forEach(function (el) { el.textContent = v; }); };
+    var set = function (k, v) {
+      $$('[data-bind="' + k + '"]').forEach(function (el) {
+        if (el.textContent === String(v)) return;
+        el.textContent = v;
+        el.classList.remove('tf-pop');
+        void el.offsetWidth;
+        el.classList.add('tf-pop');
+      });
+    };
     set('keep', calc.keep);
-    set('alunoWord', calc.keep === 1 ? 'aluno novo' : 'alunos novos');
+    set('alunoWord', calc.keep === 1 ? 'aluno saindo' : 'alunos saindo');
     set('ticket', fmt(calc.ticket));
     set('keepYear', calc.keep * 12);
     set('gainMonth', fmt(calc.keep * 12 * calc.ticket));
-    // soma do ano: mês 1 com 1 aluno a mais, mês 2 com 2... até o mês 12 (1+2+...+12 = 78)
+    // soma do ano: mês 1 com 1 aluno a menos, mês 2 com 2... até o mês 12 (1+2+...+12 = 78)
     set('gainYear', fmt(calc.keep * 78 * calc.ticket));
   }
   var down = $('#tf-keep-down'), up = $('#tf-keep-up');
   if (down) down.addEventListener('click', function () { calc.keep = Math.max(1, calc.keep - 1); renderCalc(); });
-  if (up) up.addEventListener('click', function () { calc.keep = Math.min(20, calc.keep + 1); renderCalc(); });
+  if (up) up.addEventListener('click', function () { calc.keep = Math.min(5, calc.keep + 1); renderCalc(); });
   $$('[data-ticket]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       calc.ticket = Number(btn.getAttribute('data-ticket'));
@@ -718,32 +826,32 @@ var TEUFIT_CONFIG = {
   var form = $('#tf-form');
   var wrap = $('#tf-form-wrap');
   var sent = $('#tf-sent');
-  var alunosInput = $('#tf-alunos');
   var alunosErro = $('#tf-alunos-erro');
-  var envioErro = $('#tf-envio-erro');
   var whats = $('#tf-whats');
+  var alunosEscolhido = function () { var r = $('input[name="alunos"]:checked', form); return r ? r.value : ''; };
 
-  $$('[data-alunos]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      alunosInput.value = btn.getAttribute('data-alunos');
-      $$('[data-alunos]').forEach(function (b) {
-        var on = b === btn;
-        b.setAttribute('data-on', on ? '1' : '0');
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      alunosErro.hidden = true;
-    });
+  $$('input[name="alunos"]').forEach(function (r) {
+    r.addEventListener('change', function () { alunosErro.hidden = true; });
   });
 
+  // why: autofill costuma trazer +55 na frente; sem tirar, o corte em 11 dígitos comia o fim do número
+  var soNumero = function (v) {
+    var d = String(v).replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    return d.replace(/^0+/, '').slice(0, 11);
+  };
   // máscara do WhatsApp: (00) 00000-0000
+  var mascara = function () {
+    var d = soNumero(whats.value);
+    var out = d;
+    if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 6) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    if (d.length > 10) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    whats.value = out;
+  };
   if (whats) {
-    whats.addEventListener('input', function () {
-      var d = whats.value.replace(/\D/g, '').slice(0, 11);
-      var out = d;
-      if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
-      if (d.length > 7) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-      whats.value = out;
-    });
+    whats.addEventListener('input', mascara);
+    whats.addEventListener('change', mascara);
   }
 
   function converter(alunos) {
@@ -757,14 +865,14 @@ var TEUFIT_CONFIG = {
   if (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      envioErro.hidden = true;
-      if (!alunosInput.value) {
+      var alunos = alunosEscolhido();
+      if (!alunos) {
         alunosErro.hidden = false;
-        var primeiro = $('[data-alunos]');
+        var primeiro = $('input[name="alunos"]', form);
         if (primeiro) primeiro.focus();
         return;
       }
-      var digits = whats.value.replace(/\D/g, '');
+      var digits = soNumero(whats.value);
       if (digits.length < 10) {
         whats.setCustomValidity('Confere o número com DDD.');
         whats.reportValidity();
@@ -775,32 +883,29 @@ var TEUFIT_CONFIG = {
       var dados = new URLSearchParams();
       dados.append('nome', $('#tf-nome').value.trim());
       dados.append('whatsapp', '55' + digits);
-      dados.append('alunos', alunosInput.value);
+      dados.append('alunos', alunos);
       dados.append('pagina', window.location.href.split('#')[0]);
       dados.append('data', new Date().toISOString());
       TRACK_KEYS.forEach(function (k) { if (origem[k]) dados.append(k, origem[k]); });
 
       var botao = $('button[type="submit"]', form);
-      var textoBotao = botao.innerHTML;
       botao.disabled = true;
       botao.textContent = 'Enviando...';
 
-      var sucesso = function () {
-        converter(alunosInput.value);
+      // why: o próximo passo é criar a conta no app, então falha no envio do lead nunca trava o personal; só a conversão deixa de ser contada
+      var seguir = function (registrado) {
+        if (registrado) converter(alunos);
         wrap.hidden = true;
         sent.hidden = false;
-        botao.disabled = false;
-        botao.innerHTML = textoBotao;
-      };
-      var falha = function () {
-        envioErro.hidden = false;
-        botao.disabled = false;
-        botao.innerHTML = textoBotao;
+        document.documentElement.setAttribute('data-enviado', '1');
+        var titulo = $('#tf-sent-title');
+        if (titulo) titulo.focus();
+        if (typeof atualizaBarra === 'function') atualizaBarra();
       };
 
       if (!C.FORM_ENDPOINT) {
         console.error('[TeuFit] FORM_ENDPOINT vazio: o cadastro não foi enviado pra lugar nenhum. Configure no topo do script.');
-        falha();
+        seguir(false);
         return;
       }
       fetch(C.FORM_ENDPOINT, {
@@ -808,21 +913,63 @@ var TEUFIT_CONFIG = {
         body: dados,
         mode: C.FORM_NO_CORS ? 'no-cors' : 'cors'
       }).then(function (r) {
-        if (C.FORM_NO_CORS || r.ok) sucesso(); else falha();
-      }).catch(falha);
+        seguir(C.FORM_NO_CORS || r.ok);
+      }).catch(function () { seguir(false); });
     });
   }
 
-  var reset = $('#tf-reset');
-  if (reset) {
-    reset.addEventListener('click', function () {
-      form.reset();
-      alunosInput.value = '';
-      $$('[data-alunos]').forEach(function (b) { b.setAttribute('data-on', '0'); b.setAttribute('aria-pressed', 'false'); });
-      sent.hidden = true;
-      wrap.hidden = false;
-    });
+  /* ---------- Barra fixa do celular ---------- */
+  // why: a barra só aparece quando nenhum outro botão de teste está à vista, e some no formulário e depois do envio
+  var barra = $('.tf-mcta');
+  var heroCta = $('#topo a[href="#cadastro"]');
+  var cartao = $('#cadastro');
+  var vendo = { hero: true, cartao: false };
+  var atualizaBarra = function () {
+    if (!barra) return;
+    var enviado = document.documentElement.getAttribute('data-enviado') === '1';
+    barra.setAttribute('data-off', (vendo.hero || vendo.cartao || enviado) ? '1' : '0');
+  };
+  if (barra && 'IntersectionObserver' in window) {
+    var obsBarra = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.target === heroCta) vendo.hero = e.isIntersecting;
+        if (e.target === cartao) vendo.cartao = e.isIntersecting;
+      });
+      atualizaBarra();
+    }, { threshold: 0.05 });
+    if (heroCta) obsBarra.observe(heroCta);
+    if (cartao) obsBarra.observe(cartao);
+  } else if (barra) {
+    barra.setAttribute('data-off', '0');
   }
+
+  /* ---------- Entrada dos blocos ao rolar ---------- */
+  var alvos = $$('main section:not(#topo) > div > *, footer > div > *, .tf-dayrow, .tf-bento > div, .tf-plans > div');
+  alvos = alvos.filter(function (el) {
+    return !alvos.some(function (o) { return o !== el && el.contains(o); });
+  });
+  if (calmo || !('IntersectionObserver' in window)) {
+    alvos = [];
+  }
+  var obsEntrada = alvos.length ? new IntersectionObserver(function (entries) {
+    var ordem = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty('--tf-d', (ordem++ * 80) + 'ms');
+      e.target.classList.add('tf-in');
+      obsEntrada.unobserve(e.target);
+      // why: sem tirar as classes, o atraso da entrada continuaria valendo pro hover dos cards
+      (function (el) {
+        setTimeout(function () { el.classList.remove('tf-rv', 'tf-in'); el.style.removeProperty('--tf-d'); }, 1600);
+      })(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+  alvos.forEach(function (el) {
+    // why: o que já está na tela no carregamento não pisca
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('tf-rv');
+    obsEntrada.observe(el);
+  });
 })();
 
 </script>
