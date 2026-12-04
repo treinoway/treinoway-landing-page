@@ -20,7 +20,7 @@ Landing page de marketing do **TeuFit** para personal trainers que atendem onlin
 
 ## Configuração
 
-`TEUFIT_CONFIG`, perto do fim de `index.html`: `FORM_ENDPOINT`, `FORM_NO_CORS`, `WHATSAPP`, `WHATSAPP_MSG`, `CNPJ`, `ADS_CONVERSION`. O formulário envia POST `application/x-www-form-urlencoded` com `nome`, `whatsapp`, `alunos`, `pagina`, `data`, UTMs e ids de clique (`gclid` etc.). Em sucesso dispara o evento `teufit_cadastro` no `dataLayer`.
+`TEUFIT_CONFIG`, perto do fim de `index.html`: `FORM_ENDPOINT`, `FORM_NO_CORS`, `CNPJ`, `ADS_CONVERSION`. Contato é por e-mail (`contato@teufit.com.br`) e Instagram (`@teufitapp`): botão "Fala com a gente", Dúvidas e rodapé. Não há WhatsApp de atendimento. O formulário envia POST `application/x-www-form-urlencoded` com `nome`, `whatsapp`, `alunos`, `pagina`, `data`, UTMs e ids de clique (`gclid` etc.). Em sucesso dispara o evento `teufit_cadastro` no `dataLayer`.
 
 ## Ajustes sobre o export
 

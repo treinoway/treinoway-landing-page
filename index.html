@@ -80,6 +80,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 .tf-plan-cap{font-size:16px;font-weight:800}
 .tf-plan-note{margin:0;font-size:14.5px;line-height:1.5;color:#4A5878}
 .tf-plan[data-main="1"] .tf-plan-note{color:rgba(255,255,255,.92)}
+.tf-contato summary{list-style:none}.tf-contato summary::-webkit-details-marker{display:none}.tf-contato-menu a:hover{background:#F3F6FB;color:#0B1530}
 .tf-mcta{transition:transform .28s ease,visibility .28s}
 .tf-mcta[data-off="1"]{transform:translateY(110%);visibility:hidden}
 @media (max-width: 1080px){.tf-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -121,6 +122,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 .js .tf-rv.tf-in .tf-hl::before{transform:skewX(-12deg) scaleX(1)}
 .tf-pop{display:inline-block;animation:tf-pop .32s ease}
 .tf-faq[data-open="1"] .tf-faq-a{animation:tf-faq-in .25s ease}
+.tf-contato[open] .tf-contato-menu{animation:tf-faq-in .2s ease}
 .tf-plan,.tf-bento>div{transition:transform .25s ease,box-shadow .25s ease}
 .tf-plan:hover,.tf-bento>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,40,90,.12)}
 .tf-btn .tf-i{transition:transform .18s ease}
@@ -609,7 +611,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: #0F54B3"><span aria-hidden="true" style="display: inline-block; width: 18px; height: 8px; background: #FF6F00; transform: skewX(-20deg); border-radius: 2px"></span>DÚVIDAS</p>
 <h2 style="margin: 0; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em">Antes de começar</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878">Ficou alguma coisa? <a href="https://wa.me/5500000000000" data-whatsapp target="_blank" rel="noopener" style="text-decoration: underline">Chama a gente no WhatsApp.</a></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5878">Ficou alguma coisa? Escreve pra <a href="mailto:contato@teufit.com.br" style="text-decoration: underline">contato@teufit.com.br</a> ou chama no <a href="https://instagram.com/teufitapp" target="_blank" rel="noopener" style="text-decoration: underline">Instagram</a>.</p>
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #E1E7F2">
 <div class="tf-faq" data-open="1" style="border-bottom: 1px solid #E1E7F2">
@@ -655,6 +657,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14.5px; font-weight: 700">
 <a href="https://instagram.com/teufitapp" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; color: #DCE4F5"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg>@teufitapp</a>
+<a href="mailto:contato@teufit.com.br" style="display: inline-flex; align-items: center; gap: 8px; color: #DCE4F5"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>contato@teufit.com.br</a>
 <a href="politica-de-privacidade.html" style="color: #DCE4F5">Política de privacidade</a>
 </div>
 <p style="margin: 0; width: 100%; font-size: 13.5px; color: #8E9BB8">© 2026 TeuFit · CNPJ <span data-cnpj>62.464.274/0001-99</span> · Todos os direitos reservados.</p>
@@ -662,7 +665,13 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 </div>
 </footer>
 
-<a href="https://wa.me/5500000000000" data-whatsapp target="_blank" rel="noopener" class="tf-btn tf-float-cta" aria-label="Falar com o time do TeuFit no WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 50; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #0B1530; font-size: 15px; font-weight: 800; box-shadow: 0 14px 34px rgba(5, 11, 28, 0.25); border: 1px solid #E1E7F2"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" style="color: #0F54B3" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>Fala com a gente</a>
+<details class="tf-float-cta tf-contato" style="position: fixed; right: 20px; bottom: 20px; z-index: 50">
+<summary class="tf-btn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #0B1530; font-size: 15px; font-weight: 800; box-shadow: 0 14px 34px rgba(5, 11, 28, 0.25); border: 1px solid #E1E7F2; cursor: pointer"><svg class="tf-i" viewBox="0 0 24 24" width="20" height="20" style="color: #0F54B3" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>Fala com a gente</summary>
+<div class="tf-contato-menu" style="position: absolute; right: 0; bottom: 62px; display: flex; flex-direction: column; gap: 4px; min-width: 250px; padding: 8px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E1E7F2; box-shadow: 0 18px 40px rgba(5, 11, 28, 0.25)">
+<a href="mailto:contato@teufit.com.br" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #0B1530; font-size: 15px; font-weight: 700"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>contato@teufit.com.br</a>
+<a href="https://instagram.com/teufitapp" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #0B1530; font-size: 15px; font-weight: 700"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg>@teufitapp no Instagram</a>
+</div>
+</details>
 
 <div class="tf-mcta" data-off="1" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px 16px; background: rgba(255, 255, 255, 0.96); border-top: 1px solid #E1E7F2; box-shadow: 0 -10px 30px rgba(5, 11, 28, 0.12)">
 <a href="#cadastro" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 14px; background: #FF6F00; color: #050B1C; font-size: 16px; font-weight: 800">Testar agora <svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
@@ -680,10 +689,6 @@ var TEUFIT_CONFIG = {
   FORM_ENDPOINT: 'https://script.google.com/macros/s/AKfycby6sABgMEFvZAovd0fFLhArLO8FA00OAHkO33ELs4bbMMfWPmXpPXfKo_X9tFdkzRut/exec',
   // Use true só se o endereço for um Apps Script do Google (planilha).
   FORM_NO_CORS: true,
-  // WhatsApp com DDI e DDD, só números. Ex.: 5581999999999
-  WHATSAPP: '',
-  // Mensagem que já aparece escrita quando a pessoa abre o WhatsApp
-  WHATSAPP_MSG: 'Oi! Vim pelo site e quero testar o TeuFit.',
   // CNPJ que aparece no rodapé. Ex.: 00.000.000/0001-00
   CNPJ: '62.464.274/0001-99',
   // Conversão do Google Ads no formato AW-XXXXXXXXX/XXXXXXXXXXXX.
@@ -709,15 +714,13 @@ var TEUFIT_CONFIG = {
   TRACK_KEYS.forEach(function (k) { if (params.get(k)) origem[k] = params.get(k); });
   try { sessionStorage.setItem('teufit_origem', JSON.stringify(origem)); } catch (e) {}
 
-  /* ---------- WhatsApp e CNPJ ---------- */
-  $$('[data-whatsapp]').forEach(function (a) {
-    if (C.WHATSAPP) {
-      a.href = 'https://wa.me/' + C.WHATSAPP.replace(/\D/g, '') + '?text=' + encodeURIComponent(C.WHATSAPP_MSG);
-    } else {
-      a.hidden = true;
-    }
-  });
+  /* ---------- CNPJ e menu de contato ---------- */
   if (C.CNPJ) $$('[data-cnpj]').forEach(function (el) { el.textContent = C.CNPJ; });
+  var contato = $('.tf-contato');
+  if (contato) {
+    document.addEventListener('click', function (ev) { if (contato.open && !contato.contains(ev.target)) contato.open = false; });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') contato.open = false; });
+  }
 
   /* ---------- Abas dos Reels ---------- */
   var tabs = $$('[data-tab]');
