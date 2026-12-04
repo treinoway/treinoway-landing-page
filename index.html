@@ -69,6 +69,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 .tf-daylab{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #cadastro,#planos{scroll-margin-top:88px}
 .tf-videobox{width:min(320px,calc(100vw - 48px));aspect-ratio:320/568}
+.tf-som{position:absolute;top:14px;left:50%;translate:-50% 0;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FFFFFF;color:#0B1530;font-family:inherit;font-size:14.5px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 10px 26px rgba(5,11,28,.45)}
 .tf-plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .tf-plan{display:flex;flex-direction:column;gap:14px;padding:24px 20px;border-radius:22px;background:#F3F6FB;border:1px solid #E1E7F2}
 .tf-plan[data-main="1"]{background:#0F54B3;border-color:#0F54B3;color:#FFFFFF}
@@ -234,6 +235,7 @@ a{color:#0F54B3;text-decoration:none}a:hover{color:#0B3F8A}
 <div class="tf-video" data-video="2" hidden style="width: 100%; height: 100%">
 <video src="assets/video/reel-frequencia.mp4" poster="assets/video/reel-frequencia-capa.jpg" controls="controls" muted="muted" loop="loop" playsinline="playsinline" preload="none" aria-label="Reel: rastreando a frequência dos alunos" style="display: block; width: 100%; height: 100%; object-fit: cover; background: #071331"></video>
 </div>
+<button type="button" id="tf-som" class="tf-som"><svg class="tf-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg>Tocar com som</button>
 </div>
 </div>
 </div>
@@ -728,6 +730,28 @@ var TEUFIT_CONFIG = {
   /* ---------- Abas dos Reels ---------- */
   var tabs = $$('[data-tab]');
   var videos = $$('[data-video]');
+  var somBtn = $('#tf-som');
+  var videoAtual = function () {
+    var box = videos.filter(function (b) { return !b.hidden; })[0];
+    return box ? $('video', box) : null;
+  };
+  var atualizaSom = function () {
+    var v = videoAtual();
+    if (somBtn) somBtn.hidden = !v || !v.muted;
+  };
+  var tocar = function (v, comSom) {
+    v.muted = !comSom;
+    var p = v.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        if (v.muted) return;
+        v.muted = true;
+        var q = v.play();
+        if (q && q.catch) q.catch(function () {});
+      });
+    }
+    atualizaSom();
+  };
   tabs.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var n = btn.getAttribute('data-tab');
@@ -748,17 +772,18 @@ var TEUFIT_CONFIG = {
         box.hidden = !on;
         if (!v) return;
         if (on) {
-          v.muted = true;
           v.preload = 'auto';
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
+          // why: o clique na aba é um gesto do usuário, então o navegador deixa tocar com som
+          tocar(v, true);
         } else {
           v.pause();
         }
       });
+      atualizaSom();
     });
   });
   // why: o primeiro vídeo só baixa e toca quando aparece na tela, e nunca sozinho pra quem pediu menos movimento
+  // why: navegador nenhum deixa vídeo começar sozinho com som, por isso a entrada automática é muda e o botão de som fica por cima
   var first = $('[data-video="0"] video');
   if (first) {
     first.muted = true;
@@ -767,12 +792,24 @@ var TEUFIT_CONFIG = {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
           obs.disconnect();
-          var p = first.play();
-          if (p && p.catch) p.catch(function () {});
+          if (first.paused && !first.closest('[data-video]').hidden) tocar(first, false);
         });
       }, { threshold: 0.35 }).observe(first);
     }
   }
+  if (somBtn) {
+    somBtn.addEventListener('click', function () {
+      var v = videoAtual();
+      if (!v) return;
+      v.currentTime = 0;
+      tocar(v, true);
+    });
+  }
+  videos.forEach(function (box) {
+    var v = $('video', box);
+    if (v) v.addEventListener('volumechange', atualizaSom);
+  });
+  atualizaSom();
 
   /* ---------- Dúvidas ---------- */
   $$('[data-faq]').forEach(function (btn) {
