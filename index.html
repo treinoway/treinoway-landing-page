@@ -911,13 +911,27 @@ var TEUFIT_CONFIG = {
         seguir(false);
         return;
       }
-      fetch(C.FORM_ENDPOINT, {
+      var seguiu = false;
+      var seguirUmaVez = function (registrado) {
+        if (seguiu) return;
+        seguiu = true;
+        seguir(registrado);
+      };
+      // why: keepalive deixa o envio terminar mesmo se o personal já tiver clicado pra criar a conta
+      var envio = fetch(C.FORM_ENDPOINT, {
         method: 'POST',
         body: dados,
-        mode: C.FORM_NO_CORS ? 'no-cors' : 'cors'
-      }).then(function (r) {
-        seguir(C.FORM_NO_CORS || r.ok);
-      }).catch(function () { seguir(false); });
+        mode: C.FORM_NO_CORS ? 'no-cors' : 'cors',
+        keepalive: true
+      });
+      if (C.FORM_NO_CORS) {
+        // why: sem CORS a resposta é ilegível e a planilha do Google leva de 2 a 5 segundos; esperar só trava o botão
+        envio.catch(function () {});
+        seguirUmaVez(true);
+        return;
+      }
+      envio.then(function (r) { seguirUmaVez(r.ok); }).catch(function () { seguirUmaVez(false); });
+      setTimeout(function () { seguirUmaVez(false); }, 4000);
     });
   }
 
