@@ -1,133 +1,40 @@
-# Treinoway Landing Page — CLAUDE.md
+# Teufit Landing Page — CLAUDE.md
 
-## Visão Geral
+Landing page de marketing do **TeuFit** para personal trainers que atendem online (tráfego de Google Ads). Objetivo: converter o visitante em cadastro de teste pelo formulário (nome, WhatsApp, quantidade de alunos).
 
-Landing page de marketing da **Treinoway** — plataforma SaaS para personal trainers que fazem consultoria online. Objetivo principal: converter visitantes em leads (cadastro na lista de espera ou sign-up direto).
+- URL: https://teufit.com.br (o app web fica em https://app.teufit.com.br)
+- Deploy: GitHub Pages, branch `master`, domínio pelo arquivo `CNAME`. Push em `master` publica.
+- Stack: HTML + CSS + JavaScript vanilla em `index.html`, **sem framework, sem build, sem dependências**.
+- Fonte do design: canvas do Claude, projeto TeuFit. `index.html` é exportado de lá; mudança grande de layout ou texto se faz lá e se exporta de novo, reaplicando os ajustes da seção "Ajustes sobre o export".
 
-- URL: https://www.treinoway.com.br
-- Deploy: GitHub Pages (branch `master`, domínio customizado via `CNAME`)
-- Stack: HTML5 + CSS3 + JavaScript vanilla — **sem frameworks, sem build tools**
+## Arquivos
 
----
+| Arquivo | Função |
+|---|---|
+| `index.html` | A landing inteira (estilos inline, script no fim) |
+| `politica-de-privacidade.html` | Política de privacidade da landing (LGPD) |
+| `assets/img/`, `assets/video/` | Prints, foto, logo e os 3 Reels (720p) com capas |
+| `privacy-policy.html`, `terms.html`, `account-deletion.html` | Redirecionam para o app web. **Não remover:** versões antigas do app mobile e as lojas apontam para `teufit.com.br/privacy-policy`, `/terms` e `/account-deletion` |
+| `404.html` | Redireciona qualquer outro caminho para `app.teufit.com.br` mantendo caminho e query (links antigos de login, convite, senha) |
+| `CNAME`, `robots.txt`, `sitemap.xml` | Domínio e SEO |
 
-## Persona
+## Configuração
 
-**Personal trainer brasileiro** que:
-- Atende alunos online (WhatsApp, planilhas, Google Drive)
-- Quer profissionalizar e escalar a consultoria
-- Sente dor com ferramentas amadoras e fluxos bagunçados
-- Busca controle, imagem profissional e mais tempo
+`TEUFIT_CONFIG`, perto do fim de `index.html`: `FORM_ENDPOINT`, `FORM_NO_CORS`, `WHATSAPP`, `WHATSAPP_MSG`, `CNPJ`, `ADS_CONVERSION`. O formulário envia POST `application/x-www-form-urlencoded` com `nome`, `whatsapp`, `alunos`, `pagina`, `data`, UTMs e ids de clique (`gclid` etc.). Em sucesso dispara o evento `teufit_cadastro` no `dataLayer`.
 
-Toda copy deve falar diretamente com essa persona.
+## Ajustes sobre o export
 
----
+Reaplicar sempre que `index.html` for exportado de novo:
 
-## Stack & Arquitetura
+- `canonical`, `og:url` e `og:image` absolutos em `https://teufit.com.br/`.
+- `FORM_ENDPOINT` vazio mostra erro em vez de sucesso (o export original mostrava sucesso e perdia o cadastro).
+- Valores de `TEUFIT_CONFIG` e a tag do Google no `<head>`.
 
-| Item | Detalhe |
-|------|---------|
-| Arquivo principal | `index.html` (HTML + CSS inline + JS inline) |
-| Fonte | Exo 2 (Google Fonts — já carregada) |
-| Ícones | SVG inline — sem bibliotecas externas |
-| Imagens | `treino_way_transparente.png`, `treinoway.ico` |
-| Deploy | GitHub Pages — push em `master` publica automaticamente |
+## Regras
 
-**Regra crítica:** Não adicionar dependências externas, npm packages, ou frameworks.
-
----
-
-## Design Tokens (CSS Variables)
-
-Definidos em `:root` no `index.html`. **Sempre use as variáveis — nunca hardcode valores.**
-
-```css
---color-primary:      #1e6fdb   /* Azul principal */
---color-primary-dark: #1554a6   /* Azul hover/pressed */
---color-accent:       #ff8a1f   /* Laranja — CTAs, destaques */
---color-dark:         #0f172a
---color-gray-900:     #111827
---color-gray-700:     #374151
---color-gray-600:     #4b5563
---color-gray-500:     #6b7280
---color-gray-400:     #9ca3af
---color-gray-200:     #e5e7eb
---color-gray-100:     #f3f4f6
---color-gray-50:      #f9fafb
---color-white:        #ffffff
-
---radius-sm:   0.5rem
---radius-md:   1rem
---radius-lg:   1.5rem
---radius-full: 999px
-
---shadow-card:       0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04)
---shadow-card-hover: 0 4px 16px rgba(0,0,0,0.08), 0 14px 32px rgba(0,0,0,0.06)
-
---max-width:    1120px
---page-px:      1.25rem
---section-gap:  4.5rem
-```
-
----
-
-## Regras de Copy
-
-1. **Idioma:** Todo texto visível ao usuário em **pt-BR**
-2. **Tom:** Direto, confiante, sem jargão excessivo
-3. **Foco em benefício:** "organize sua rotina" > "software de gestão"
-4. **CTA principal:** Direciona para cadastro/sign-up na plataforma principal (treinoway-web)
-5. **Hierarquia:** Um `<h1>` por página, `<h2>` para seções, `<h3>` para sub-itens
-
----
-
-## Regras de SEO
-
-- Manter todas as meta tags: `description`, `keywords`, `og:*`, `twitter:*`
-- `<title>` deve conter a keyword principal e o nome da marca
-- URL canônica: `https://www.treinoway.com.br/`
-- `robots.txt` e `sitemap.xml` devem refletir a estrutura atual
-- Alt text em todas as imagens, descritivo e em pt-BR
-
----
-
-## Regras de CSS
-
-- **Mobile-first:** estilos base para mobile, `@media (min-width: ...)` para desktop
-- Não criar classes genéricas demais — escopo pelo componente
-- Checar se uma classe existente já resolve antes de criar nova
-- Breakpoints em uso: `640px` (sm), `768px` (md), `1024px` (lg)
-
----
-
-## Estrutura de Seções (index.html)
-
-| Seção | Propósito |
-|-------|-----------|
-| `<nav>` | Navegação fixa com logo e CTA |
-| Hero | Headline principal + sub + CTA primário |
-| Problema | Dores do personal trainer |
-| Solução / Funcionalidades | O que a Treinoway resolve |
-| Como funciona | Passo a passo |
-| Prova social / Depoimentos | Credibilidade |
-| Pricing / Planos (se houver) | Converter com oferta |
-| FAQ | Reduzir objeções |
-| Footer + CTA final | Última chance de conversão |
-
----
-
-## Backend / Integrações
-
-- O formulário de cadastro envia para a API em: `https://treinoway-service-production.up.railway.app`
-- Qualquer mudança no endpoint deve ser feita com cuidado — verificar com o time antes
-
----
-
-## Checklist antes de fazer commit
-
-- [ ] Nenhum valor hardcoded (cores, fontes, espaçamentos) — usar variáveis CSS
-- [ ] HTML válido e semântico
-- [ ] Sem dependências externas novas
-- [ ] Copy em pt-BR
-- [ ] Meta tags SEO intactas
-- [ ] Layout mobile verificado
-- [ ] CTA principal visível acima do fold no mobile
+1. Todo texto visível em **pt-BR**, no tom da página (direto, "tu").
+2. Um `<h1>` por página; alt descritivo em toda imagem.
+3. Nenhum nome de aluno real em print ou vídeo.
+4. Manter `title`, `description`, `og:*` e `canonical`.
+5. Mídia nova entra otimizada (vídeo 720p perto de 1 MB, imagens comprimidas).
+6. Antes de publicar: formulário testado com um cadastro real chegando, página conferida no celular.
