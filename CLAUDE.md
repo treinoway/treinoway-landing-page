@@ -36,6 +36,7 @@ Landing page de marketing do **TeuFit** para personal trainers que atendem onlin
 - **Movimento:** entrada dos blocos ao rolar (`.tf-rv`), hero animado e vídeo que só toca quando aparece. Tudo dentro de `prefers-reduced-motion: no-preference`; sem JavaScript nada fica escondido.
 - **Mídia:** prints de celular em WebP 480px, vídeo sem `autoplay` e com `preload="none"`.
 - Valores de `TEUFIT_CONFIG` e a tag do Google no `<head>`.
+- **SEO:** `meta robots` com `max-image-preview:large`, `og:site_name`, `og:image` = `assets/img/og-teufit.jpg` (1200×630) com largura/altura/alt, `twitter:*`, ícones (`/favicon.ico`, `assets/favicon.png` quadrado 256×256, `assets/apple-touch-icon.png`), `alt` descritivo nos prints do app do aluno e o bloco JSON-LD (`@graph`: Organization, WebSite, WebPage, SoftwareApplication, FAQPage, VideoObject dos 3 Reels) no fim do `<head>`. O FAQPage repete as perguntas da seção Dúvidas palavra por palavra: mudou o texto lá, muda no JSON-LD. Vídeo novo ganha um VideoObject; imagem nova importante entra no `sitemap.xml`.
 
 ## Regras
 
