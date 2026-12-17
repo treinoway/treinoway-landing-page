@@ -22,6 +22,8 @@ Landing page de marketing do **TeuFit** para personal trainers que atendem onlin
 
 `TEUFIT_CONFIG`, perto do fim de `index.html`: `FORM_ENDPOINT`, `FORM_NO_CORS`, `CNPJ`, `ADS_CONVERSION`. Contato é por e-mail (`contato@teufit.com.br`) e Instagram (`@teufitapp`): botão "Fala com a gente", Dúvidas e rodapé. Não há WhatsApp de atendimento. O formulário envia POST `application/x-www-form-urlencoded` com `nome`, `whatsapp`, `alunos`, `pagina`, `data`, UTMs e ids de clique (`gclid` etc.). Em sucesso dispara o evento `teufit_cadastro` no `dataLayer`.
 
+Medição: Google Tag Manager `GTM-PTGTK49Z` (snippet oficial no `<head>` + `noscript` logo após `<body>`). O GA4 `G-Z7552EEG7H` e a conversão do Google Ads são configurados **dentro do GTM**, não no código; por isso `ADS_CONVERSION` fica vazio. Pra medir o cadastro, o GTM usa um acionador de evento personalizado `teufit_cadastro`.
+
 ## Ajustes sobre o export
 
 `index.html` já não é o export puro. Se exportar de novo do canvas, leve estes ajustes pro canvas ou reaplique:
