@@ -29,7 +29,9 @@
 <meta name="twitter:image:alt" content="TeuFit, app pra personal trainer que atende online, com o painel de prescrição de treino">
 
 <!-- Google Tag Manager (GTM-PTGTK49Z): GA4 G-Z7552EEG7H e o que mais for configurado no GTM -->
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+/* why: quem é da equipe abre teufit.com.br/?interno=1 uma vez em cada aparelho; o GTM lê o cookie e o GA4 tira essas visitas dos relatórios. ?interno=0 desfaz. */
+(function(){var m=location.search.match(/[?&]interno=([01])/);if(!m)return;document.cookie='tf_interno='+(m[1]==='1'?'1;max-age=63072000':';max-age=0')+';path=/;SameSite=Lax';})();</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -1242,6 +1244,73 @@ var TEUFIT_CONFIG = {
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add('tf-rv');
     obsEntrada.observe(el);
+  });
+})();
+
+/* =====================================================================
+   MEDIÇÃO DE INTERAÇÕES: eventos no dataLayer para o GTM (sem dado pessoal)
+   ===================================================================== */
+(function () {
+  'use strict';
+  window.dataLayer = window.dataLayer || [];
+  var enviar = function (evento, dados) {
+    var item = { event: evento };
+    Object.keys(dados).forEach(function (k) { item[k] = dados[k]; });
+    window.dataLayer.push(item);
+  };
+  // why: o GA4 compara as seções entre si, então cada clique leva o id da seção, ou topo/rodapé fora delas
+  var secaoDe = function (el) {
+    var s = el.closest('section[id], [id="cadastro"]');
+    if (s) return s.id;
+    if (el.closest('footer')) return 'rodape';
+    if (el.closest('header, nav')) return 'menu';
+    return 'outro';
+  };
+  var textoDe = function (el) {
+    return (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  };
+
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var base = { cta_texto: textoDe(a), cta_secao: secaoDe(a) };
+    if (/^https:\/\/app\.teufit\.com\.br\/signup/.test(href)) {
+      enviar('teufit_criar_conta', base);
+    } else if (/^mailto:|instagram\.com/.test(href)) {
+      base.contato_canal = href.indexOf('mailto:') === 0 ? 'email' : 'instagram';
+      enviar('teufit_contato', base);
+    } else if (a.classList.contains('tf-btn') || href === '#cadastro') {
+      base.cta_destino = href;
+      enviar('teufit_cta', base);
+    }
+  }, true);
+
+  var som = document.getElementById('tf-som');
+  if (som) som.addEventListener('click', function () { enviar('teufit_video', { video_acao: 'som' }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var v = document.querySelectorAll('video')[Number(btn.getAttribute('data-tab'))];
+      var titulo = v ? (v.getAttribute('aria-label') || '').replace(/^Reel:\s*/, '') : textoDe(btn);
+      enviar('teufit_video', { video_acao: 'troca', video_titulo: titulo });
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-faq]'), function (btn) {
+    btn.addEventListener('click', function () {
+      // why: o ouvinte da seção Dúvidas roda antes deste e já trocou aria-expanded; só conta quando a pergunta abriu
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      enviar('teufit_faq', { faq_pergunta: textoDe(btn) });
+    });
+  });
+
+  var calcUsada = false;
+  Array.prototype.forEach.call(document.querySelectorAll('#tf-keep-down, #tf-keep-up, [data-ticket]'), function (btn) {
+    btn.addEventListener('click', function () {
+      if (calcUsada) return;
+      calcUsada = true;
+      enviar('teufit_calculadora', { calc_controle: btn.hasAttribute('data-ticket') ? 'ticket' : 'alunos' });
+    });
   });
 })();
 
