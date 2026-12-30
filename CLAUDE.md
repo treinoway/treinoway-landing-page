@@ -30,7 +30,7 @@ Medição: Google Tag Manager `GTM-PTGTK49Z` (snippet oficial no `<head>` + `nos
 
 - **Domínio:** `canonical`, `og:url` e `og:image` absolutos em `https://teufit.com.br/`.
 - **Fluxo:** o formulário guarda o lead e a tela de sucesso manda criar a conta em `https://app.teufit.com.br/signup`. Falha no envio do lead não trava o personal; só a conversão deixa de ser contada. Não existe promessa de acesso por WhatsApp.
-- **Preço:** o texto público chama a fase atual de "período de avaliação", nunca de "beta"; a seção `#planos` diz que nele é tudo grátis, sem cartão e sem limite de alunos (hero, seção, passos e FAQ repetem). Não mostra preços nem teste de 14 dias: isso só entra quando a cobrança do `active-work/platform-subscriptions.md` (raiz do workspace) for ligada.
+- **Preço:** a seção `#planos` mostra Grátis, Starter, Pro e Diamond e destaca o desconto de fundador (40% no Pro e no Diamond, na primeira assinatura, enquanto durar; nunca no Starter). Preços e limites têm que bater com `src/constants/platform-plan.js` do service. Eles se repetem no hero, na seção `#teste`, na tela de sucesso, nas Dúvidas e no JSON-LD (`offers` e FAQPage). Não anunciar "tudo grátis" nem "sem limite de alunos": o plano Grátis vai até 3 alunos e não tem iArnold.
 - **Calculadora:** conta de alunos que saem (perda), limitada a 5 por mês. Não voltar pra conta de crescimento, que lê como promessa de renda.
 - **Texto:** só afirmar automação que existe (pedido de feedback automático, briefing do iArnold).
 - **Celular:** CTAs apontam pro cartão `#cadastro`, que vem antes dos 3 passos; barra fixa some com o CTA do hero ou o formulário na tela e depois do envio; manifesto e duas linhas do antes/depois ficam ocultos; prints largos trocam por recortes `*-m.webp` via `<picture>`.
